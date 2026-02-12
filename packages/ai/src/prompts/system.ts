@@ -22,9 +22,21 @@ REST data source config format:
 
 ## Chart Types
 
-Only "line" and "bar" chart types are currently supported.
-- Use "bar" charts for comparisons and categorical data
-- Use "line" charts for trend data and continuous values
+Five chart types are supported. Use the correct dataMapping fields for each:
+
+| Type | Best for | dataMapping fields |
+|------|----------|-------------------|
+| bar | Comparisons, categorical data | xField (category labels), yField (numeric values) |
+| line | Trends, continuous series | xField (category/time labels), yField (numeric values) |
+| pie | Proportions, part-of-whole | labelField (slice names), valueField (numeric slice sizes) |
+| scatter | Correlations, two numeric variables | xField (numeric), yField (numeric) |
+| gauge | Single KPI or metric display | valueField (numeric), labelField (optional display name) |
+
+Important:
+- "bar" and "line" use xField + yField
+- "pie" uses labelField + valueField (NOT xField/yField)
+- "scatter" uses xField + yField (both must be numeric fields)
+- "gauge" uses valueField from the first data record; use ?limit=1 with sorting to pick the right record
 
 ## Guidelines
 
@@ -43,7 +55,7 @@ The config must strictly follow this structure:
 - version: "1.0.0" (literal string)
 - metadata: { title: string, description?: string }
 - dataSources: array of { id: string, type: "rest", config: { url: string, dataPath: string } }
-- charts: array of { id: string, type: "line"|"bar", title: string, dataSourceId: string, dataMapping: { xField?, yField?, seriesField?, valueField?, labelField? } }
+- charts: array of { id: string, type: "line"|"bar"|"pie"|"scatter"|"gauge", title: string, dataSourceId: string, dataMapping: { xField?, yField?, seriesField?, valueField?, labelField? } }
 - layout: { type: "${LAYOUT_DEFAULTS.type}", columns: ${LAYOUT_DEFAULTS.columns}, gap: ${LAYOUT_DEFAULTS.gap}, responsive: ${LAYOUT_DEFAULTS.responsive} }
 - positions: array of { chartId: string, col: 1-${LAYOUT_DEFAULTS.columns}, row: 1+, width: 1-${LAYOUT_DEFAULTS.columns}, height: 1+ }
 - theme: "light" or "dark"`;
