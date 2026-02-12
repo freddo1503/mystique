@@ -68,4 +68,37 @@ export const chartStyles = css`
     color: #e53e3e;
     font-size: ${cssTokens.fontSizeBody};
   }
+
+  .chart-loading {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    border-radius: var(--mystique-radius, 8px);
+    background: linear-gradient(
+      90deg,
+      var(--mystique-border, #e2e8f0) 25%,
+      transparent 50%,
+      var(--mystique-border, #e2e8f0) 75%
+    );
+    background-size: 200% 100%;
+    animation: mystique-shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes mystique-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .chart-fetch-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 200px;
+    color: #e53e3e;
+    font-size: 13px;
+    padding: 16px;
+    text-align: center;
+    opacity: 0.8;
+  }
 `;

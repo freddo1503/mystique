@@ -41,11 +41,47 @@ export class MystiqueDashboard extends LitElement {
     `,
   ];
 
-  @property({ type: Object })
-  config?: DashboardConfig;
+  @property({
+    converter: {
+      fromAttribute(value: string | null): DashboardConfig | undefined {
+        if (!value) return undefined;
+        try {
+          return JSON.parse(value) as DashboardConfig;
+        } catch {
+          return undefined;
+        }
+      },
+      toAttribute(value: DashboardConfig | undefined): string | null {
+        return value ? JSON.stringify(value) : null;
+      },
+    },
+  })
+  set config(value: DashboardConfig | string | undefined) {
+    const old = this._config;
+    if (typeof value === 'string') {
+      try {
+        this._config = JSON.parse(value) as DashboardConfig;
+      } catch {
+        this._config = undefined;
+      }
+    } else {
+      this._config = value;
+    }
+    this.requestUpdate('config', old);
+  }
+  get config(): DashboardConfig | undefined {
+    return this._config;
+  }
+  private _config?: DashboardConfig;
 
   @state()
   private dataCache = new Map<string, unknown[]>();
+
+  @state()
+  private loading = false;
+
+  @state()
+  private errors = new Map<string, string>();
 
   override updated(changedProperties: Map<string, unknown>) {
     if (changedProperties.has('config') && this.config) {
@@ -62,14 +98,24 @@ export class MystiqueDashboard extends LitElement {
   private async fetchAllData() {
     if (!this.config) return;
 
-    for (const dataSource of this.config.dataSources) {
-      try {
-        const data = await this.fetchDataSource(dataSource);
-        this.dataCache = new Map(this.dataCache).set(dataSource.id, data);
-        this.requestUpdate();
-      } catch (err) {
-        console.error(`Failed to fetch data source "${dataSource.id}":`, err);
+    this.loading = true;
+    const newErrors = new Map<string, string>();
+
+    try {
+      for (const dataSource of this.config.dataSources) {
+        try {
+          const data = await this.fetchDataSource(dataSource);
+          this.dataCache = new Map(this.dataCache).set(dataSource.id, data);
+          this.requestUpdate();
+        } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
+          newErrors.set(dataSource.id, message);
+          console.error(`Failed to fetch data source "${dataSource.id}":`, err);
+        }
       }
+    } finally {
+      this.errors = newErrors;
+      this.loading = false;
     }
   }
 
@@ -111,20 +157,38 @@ export class MystiqueDashboard extends LitElement {
           : ''}
       </div>
       <div class="dashboard-grid">
-        ${this.config.charts.map((chart) => {
-          const position = this.getChartPosition(chart.id);
-          const data = this.dataCache.get(chart.dataSourceId) ?? [];
-          const style = position
-            ? `grid-column: ${position.col} / span ${position.width}; grid-row: ${position.row} / span ${position.height};`
-            : '';
-          return html`
-            <mystique-chart
-              style=${style}
-              .config=${chart}
-              .data=${data}
-            ></mystique-chart>
-          `;
-        })}
+        ${this.loading && this.dataCache.size === 0
+          ? this.config.charts.map((chart) => {
+              const position = this.getChartPosition(chart.id);
+              const style = position
+                ? `grid-column: ${position.col} / span ${position.width}; grid-row: ${position.row} / span ${position.height};`
+                : '';
+              return html`
+                <mystique-chart
+                  style=${style}
+                  .config=${chart}
+                  .data=${[]}
+                  .loading=${true}
+                  .fetchError=${null}
+                ></mystique-chart>
+              `;
+            })
+          : this.config.charts.map((chart) => {
+              const position = this.getChartPosition(chart.id);
+              const data = this.dataCache.get(chart.dataSourceId) ?? [];
+              const style = position
+                ? `grid-column: ${position.col} / span ${position.width}; grid-row: ${position.row} / span ${position.height};`
+                : '';
+              return html`
+                <mystique-chart
+                  style=${style}
+                  .config=${chart}
+                  .data=${data}
+                  .loading=${this.loading && !this.dataCache.has(chart.dataSourceId)}
+                  .fetchError=${this.errors.get(chart.dataSourceId) ?? null}
+                ></mystique-chart>
+              `;
+            })}
       </div>
     `;
   }
