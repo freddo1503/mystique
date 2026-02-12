@@ -1,13 +1,13 @@
 .page {
-  padding-top: 64px;
-  padding-bottom: 64px;
+  padding-top: var(--m-space-16);
+  padding-bottom: var(--m-space-16);
 }
 
 .title {
   font-family: var(--m-font-heading);
   font-size: clamp(2rem, 5vw, 3.5rem);
   color: var(--m-fg);
-  margin-bottom: 8px;
+  margin-bottom: var(--m-space-2);
 }
 
 /* Retro + Matrix: glow on page title */
@@ -18,16 +18,16 @@
 
 .subtitle {
   font-family: var(--m-font-ui);
-  font-size: 16px;
+  font-size: var(--m-text-md);
   color: var(--m-fg-muted);
-  margin-bottom: 32px;
+  margin-bottom: var(--m-space-8);
 }
 
 .dashboardFrame {
   border: var(--m-border-width) solid var(--m-border);
   border-radius: var(--m-radius);
   padding: 1px;
-  margin-bottom: 32px;
+  margin-bottom: var(--m-space-8);
   box-shadow: var(--m-inset-glow);
 }
 
@@ -83,14 +83,14 @@
 }
 
 .configSection {
-  margin-top: 8px;
+  margin-top: var(--m-space-2);
 }
 
 .configLabel {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: var(--m-text-sm);
+  letter-spacing: var(--m-letter-spacing);
   text-transform: uppercase;
   color: var(--m-fg-subtle);
-  margin-bottom: 12px;
+  margin-bottom: var(--m-space-3);
 }

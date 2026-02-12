@@ -9,8 +9,8 @@
 .header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
+  gap: var(--m-space-2);
+  padding: 10px var(--m-space-4);
   border-bottom: 1px solid var(--m-border);
 }
 
@@ -29,23 +29,18 @@
 
 .filename {
   font-family: var(--m-font-ui);
-  font-size: 11px;
+  font-size: var(--m-text-sm);
   color: var(--m-fg-muted);
   letter-spacing: 0.05em;
   text-transform: lowercase;
 }
 
-/* Retro: larger terminal font for filename */
-:global([data-theme="retro"]) .filename {
-  font-size: 14px;
-}
-
 .pre {
   margin: 0;
-  padding: 16px;
+  padding: var(--m-space-4);
   overflow: auto;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--m-text-base);
   line-height: 1.6;
   color: var(--m-fg);
 }
@@ -54,11 +49,11 @@
 .summary {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
+  gap: var(--m-space-2);
+  padding: 10px var(--m-space-4);
   cursor: pointer;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
+  transition: border-color var(--m-duration);
 }
 
 .summary:hover {
@@ -67,9 +62,9 @@
 
 .chevron {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--m-text-sm);
   color: var(--m-fg-subtle);
-  transition: transform 0.2s;
+  transition: transform var(--m-duration);
 }
 
 details[open] .chevron {

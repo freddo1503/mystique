@@ -5,8 +5,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 32px;
-  height: 52px;
+  padding: 0 var(--m-space-8);
+  height: var(--m-nav-height);
   background: color-mix(in oklch, var(--m-bg) 85%, transparent);
   border-bottom: var(--m-border-width) solid var(--m-border);
   backdrop-filter: blur(12px);
@@ -15,8 +15,8 @@
 
 .brand {
   font-family: var(--m-font-heading);
-  font-size: 22px;
-  letter-spacing: 0.12em;
+  font-size: var(--m-text-xl);
+  letter-spacing: var(--m-letter-spacing-wide);
   color: var(--m-fg);
   text-transform: uppercase;
 }
@@ -36,22 +36,17 @@
 .links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--m-space-6);
 }
 
 .link {
   font-family: var(--m-font-ui);
-  font-size: 11px;
+  font-size: var(--m-text-sm);
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--m-letter-spacing);
   text-transform: uppercase;
   color: var(--m-fg-muted);
-  transition: color 0.2s, text-shadow 0.2s;
-}
-
-/* Retro: larger VT323 links */
-:global([data-theme="retro"]) .link {
-  font-size: 16px;
+  transition: color var(--m-duration), text-shadow var(--m-duration);
 }
 
 .link:hover {
@@ -63,11 +58,7 @@
   text-shadow: var(--m-text-glow);
 }
 
-/* Matrix: green glitch on hover + larger font */
-:global([data-theme="matrix"]) .link {
-  font-size: 16px;
-}
-
+/* Matrix: green glitch on hover */
 :global([data-theme="matrix"]) .link:hover {
   text-shadow: var(--m-text-glow);
   animation: matrix-glitch 0.2s ease-in-out;
@@ -91,10 +82,10 @@
 
 @media (max-width: 640px) {
   .nav {
-    padding: 0 16px;
+    padding: 0 var(--m-space-4);
   }
 
   .links {
-    gap: 16px;
+    gap: var(--m-space-4);
   }
 }

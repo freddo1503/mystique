@@ -80,8 +80,15 @@ export class MystiqueDashboard extends LitElement {
 
     if (dataSource.config.url) {
       const response = await fetch(dataSource.config.url as string);
-      const json = await response.json();
-      return Array.isArray(json) ? json : [json];
+      let data: unknown = await response.json();
+
+      if (typeof dataSource.config.dataPath === 'string') {
+        for (const key of dataSource.config.dataPath.split('.')) {
+          data = (data as Record<string, unknown>)?.[key];
+        }
+      }
+
+      return Array.isArray(data) ? data : [data];
     }
 
     return [];

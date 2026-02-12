@@ -2,15 +2,15 @@
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 16px;
+  gap: var(--m-space-2);
+  padding: var(--m-space-4);
   background: var(--m-bg-surface);
   border: var(--m-border-width) solid var(--m-border);
   border-radius: var(--m-radius);
   box-shadow: var(--m-inset-glow);
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+    border-color var(--m-duration),
+    box-shadow var(--m-duration);
 }
 
 .wrapper:focus-within {
@@ -20,7 +20,7 @@
 
 .prefix {
   font-family: var(--font-terminal);
-  font-size: 20px;
+  font-size: var(--m-text-lg);
   line-height: 1.4;
   color: var(--m-fg);
   user-select: none;
@@ -47,7 +47,7 @@
   border: none;
   color: var(--m-fg);
   font-family: var(--font-terminal);
-  font-size: 20px;
+  font-size: var(--m-text-lg);
   line-height: 1.4;
   resize: vertical;
   min-height: 56px;

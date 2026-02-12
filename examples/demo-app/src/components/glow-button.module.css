@@ -2,23 +2,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 24px;
+  gap: var(--m-space-2);
+  padding: var(--m-space-3) var(--m-space-6);
   background: transparent;
   border: var(--m-border-width) solid var(--m-border);
   border-radius: var(--m-radius);
   color: var(--m-fg-muted);
   font-family: var(--m-font-ui);
-  font-size: 11px;
+  font-size: var(--m-text-sm);
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--m-letter-spacing-wide);
   text-transform: uppercase;
   cursor: pointer;
   transition:
-    border-color 0.2s,
-    color 0.2s,
-    text-shadow 0.2s,
-    box-shadow 0.2s;
+    border-color var(--m-duration),
+    color var(--m-duration),
+    text-shadow var(--m-duration),
+    box-shadow var(--m-duration);
   white-space: nowrap;
 }
 
@@ -41,7 +41,7 @@
 /* Small size */
 .small {
   padding: 6px 14px;
-  font-size: 10px;
+  font-size: var(--m-text-xs);
 }
 
 /* Disabled */
@@ -63,28 +63,14 @@
   outline-offset: 2px;
 }
 
-/* --- Retro: VT323 larger text, inset backlight --- */
+/* --- Retro: inset backlight --- */
 :global([data-theme="retro"]) .button {
-  font-size: 16px;
-  padding: 10px 22px;
   box-shadow: var(--m-inset-glow);
 }
 
-:global([data-theme="retro"]) .small {
-  font-size: 14px;
-  padding: 6px 14px;
-}
-
-/* --- Matrix: green glitch on hover, larger font --- */
+/* --- Matrix: green glitch on hover --- */
 :global([data-theme="matrix"]) .button {
-  font-size: 16px;
-  padding: 10px 22px;
   box-shadow: var(--m-inset-glow);
-}
-
-:global([data-theme="matrix"]) .small {
-  font-size: 14px;
-  padding: 6px 14px;
 }
 
 :global([data-theme="matrix"]) .primary:hover {

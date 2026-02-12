@@ -54,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="crt-refresh-band" aria-hidden="true" />
           <div className="vignette" aria-hidden="true" />
           <Nav />
-          <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 32px' }}>
+          <main style={{ maxWidth: 'var(--m-content-max)', margin: '0 auto', padding: '0 var(--m-space-8)' }}>
             {children}
           </main>
         </ThemeProvider>

@@ -1,22 +1,30 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { GlowButton } from '@/components/glow-button';
 import { TerminalInput } from '@/components/terminal-input';
-import { CodeBlock } from '@/components/code-block';
+import { CollapsibleCodeBlock } from '@/components/code-block';
+import { useTheme } from '@/components/theme-provider';
 import styles from './chat.module.css';
 
 const SAMPLE_PROMPTS = [
-  'Sales dashboard with monthly revenue',
-  'Website traffic with page views',
-  'User signups and retention metrics',
+  'Product catalog with prices and ratings',
+  'Recipe dashboard with cooking times',
+  'User demographics overview',
 ];
 
 export default function ChatPage() {
+  const { theme } = useTheme();
   const [prompt, setPrompt] = useState('');
   const [config, setConfig] = useState<object | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    import('@mystique/web').catch(() => {
+      console.warn('Could not load @mystique/web - web components may not render');
+    });
+  }, []);
 
   const handleGenerate = async () => {
     if (!prompt.trim()) return;
@@ -41,7 +49,7 @@ export default function ChatPage() {
   };
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${config ? styles.pageWide : ''}`}>
       <h1 className={styles.title}>Generate a Dashboard</h1>
       <p className={styles.subtitle}>Describe what you want.</p>
 
@@ -80,12 +88,18 @@ export default function ChatPage() {
       {error && <div className={styles.error}>{error}</div>}
 
       {config && (
-        <div className={styles.resultSection}>
-          <p className={styles.resultLabel}>Generated config</p>
-          <CodeBlock filename="output.json">
-            {JSON.stringify(config, null, 2)}
-          </CodeBlock>
-        </div>
+        <>
+          <div className={styles.dashboardFrame}>
+            {/* @ts-expect-error - custom element not in JSX types */}
+            <mystique-dashboard key={theme} config={JSON.stringify(config)} />
+          </div>
+
+          <div className={styles.configSection}>
+            <CollapsibleCodeBlock label="View config JSON" filename="config.json">
+              {JSON.stringify(config, null, 2)}
+            </CollapsibleCodeBlock>
+          </div>
+        </>
       )}
     </div>
   );
