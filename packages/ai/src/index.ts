@@ -1,4 +1,8 @@
-export { generateDashboardConfig, type GenerateOptions } from './generator.js';
+export {
+  generateDashboardConfig,
+  streamDashboardConfig,
+  type GenerateOptions,
+} from './generator.js';
 export {
   createModel,
   createModelFromEnv,

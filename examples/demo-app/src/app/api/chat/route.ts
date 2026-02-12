@@ -1,11 +1,14 @@
 import { NextResponse } from 'next/server';
-import { generateDashboardConfig } from '@mystique/ai';
+import { streamDashboardConfig, generateDashboardConfig } from '@mystique/ai';
 import { DashboardConfigSchema } from '@mystique/core';
 
-export async function POST(request: Request): Promise<NextResponse> {
+export async function POST(request: Request): Promise<Response> {
   try {
     const body: unknown = await request.json();
-    const { prompt } = body as { prompt?: string };
+    const { prompt, stream: useStream } = body as {
+      prompt?: string;
+      stream?: boolean;
+    };
 
     if (!prompt || typeof prompt !== 'string') {
       return NextResponse.json(
@@ -14,9 +17,14 @@ export async function POST(request: Request): Promise<NextResponse> {
       );
     }
 
+    if (useStream) {
+      const result = await streamDashboardConfig(prompt);
+      return result.toTextStreamResponse();
+    }
+
+    // Fallback: non-streaming path (backwards compatible)
     const config = await generateDashboardConfig(prompt);
     const validated = DashboardConfigSchema.parse(config);
-
     return NextResponse.json({ config: validated });
   } catch (error) {
     return NextResponse.json(
