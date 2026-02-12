@@ -1,5 +1,7 @@
 # Mystique
 
+> **Experimental** - This project is in early development. APIs, schemas, and features may change without notice.
+
 **AI-native dashboard generator.** Describe what you need, get embeddable dashboards.
 
 Mystique turns natural language prompts into fully functional, interactive dashboards delivered as framework-agnostic web components. No drag-and-drop builders. No static templates. Just describe what you want to see.
