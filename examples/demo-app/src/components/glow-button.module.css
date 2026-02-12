@@ -1,0 +1,93 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: transparent;
+  border: var(--m-border-width) solid var(--m-border);
+  border-radius: var(--m-radius);
+  color: var(--m-fg-muted);
+  font-family: var(--m-font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    text-shadow 0.2s,
+    box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+/* Primary variant */
+.primary:hover,
+.primary:focus-visible {
+  border-color: var(--m-accent);
+  color: var(--m-fg);
+  text-shadow: var(--m-text-glow);
+  box-shadow: var(--m-box-glow);
+}
+
+/* Secondary variant */
+.secondary:hover,
+.secondary:focus-visible {
+  border-color: var(--m-border-hover);
+  color: var(--m-fg);
+}
+
+/* Small size */
+.small {
+  padding: 6px 14px;
+  font-size: 10px;
+}
+
+/* Disabled */
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.button:disabled:hover {
+  border-color: var(--m-border);
+  color: var(--m-fg-muted);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* Focus ring */
+.button:focus-visible {
+  outline: 1px solid var(--m-accent);
+  outline-offset: 2px;
+}
+
+/* --- Retro: VT323 larger text, inset backlight --- */
+:global([data-theme="retro"]) .button {
+  font-size: 16px;
+  padding: 10px 22px;
+  box-shadow: var(--m-inset-glow);
+}
+
+:global([data-theme="retro"]) .small {
+  font-size: 14px;
+  padding: 6px 14px;
+}
+
+/* --- Matrix: green glitch on hover, larger font --- */
+:global([data-theme="matrix"]) .button {
+  font-size: 16px;
+  padding: 10px 22px;
+  box-shadow: var(--m-inset-glow);
+}
+
+:global([data-theme="matrix"]) .small {
+  font-size: 14px;
+  padding: 6px 14px;
+}
+
+:global([data-theme="matrix"]) .primary:hover {
+  animation: matrix-glitch 0.2s ease-in-out;
+  border-color: var(--m-accent);
+}

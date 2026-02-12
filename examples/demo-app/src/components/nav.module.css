@@ -1,0 +1,100 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 52px;
+  background: color-mix(in oklch, var(--m-bg) 85%, transparent);
+  border-bottom: var(--m-border-width) solid var(--m-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.brand {
+  font-family: var(--m-font-heading);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--m-fg);
+  text-transform: uppercase;
+}
+
+/* Retro: amber brand with phosphor glow */
+:global([data-theme="retro"]) .brand {
+  color: var(--m-accent);
+  text-shadow: var(--m-text-glow);
+}
+
+/* Matrix: bright green brand with phosphor glow */
+:global([data-theme="matrix"]) .brand {
+  color: var(--m-accent);
+  text-shadow: var(--m-text-glow);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.link {
+  font-family: var(--m-font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--m-fg-muted);
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+/* Retro: larger VT323 links */
+:global([data-theme="retro"]) .link {
+  font-size: 16px;
+}
+
+.link:hover {
+  color: var(--m-fg);
+}
+
+/* Retro: glow on hover */
+:global([data-theme="retro"]) .link:hover {
+  text-shadow: var(--m-text-glow);
+}
+
+/* Matrix: green glitch on hover + larger font */
+:global([data-theme="matrix"]) .link {
+  font-size: 16px;
+}
+
+:global([data-theme="matrix"]) .link:hover {
+  text-shadow: var(--m-text-glow);
+  animation: matrix-glitch 0.2s ease-in-out;
+}
+
+.active {
+  color: var(--m-fg);
+}
+
+/* Retro: active link glows */
+:global([data-theme="retro"]) .active {
+  color: var(--m-accent);
+  text-shadow: var(--m-text-glow);
+}
+
+/* Matrix: active link glows green */
+:global([data-theme="matrix"]) .active {
+  color: var(--m-accent);
+  text-shadow: var(--m-text-glow);
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding: 0 16px;
+  }
+
+  .links {
+    gap: 16px;
+  }
+}

@@ -1,0 +1,17 @@
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius);
+  font-family: var(--m-font-ui);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--m-fg-muted);
+}
+
+.bright {
+  color: var(--m-fg);
+  border-color: var(--m-border-hover);
+}

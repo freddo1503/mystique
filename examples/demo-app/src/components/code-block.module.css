@@ -1,0 +1,81 @@
+.container {
+  border: var(--m-border-width) solid var(--m-border);
+  border-radius: var(--m-radius);
+  background: var(--m-bg-elevated);
+  box-shadow: var(--m-inset-glow);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--m-border);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--m-accent);
+  opacity: 0.6;
+}
+
+/* Retro: square dot (terminal-style) */
+:global([data-theme="retro"]) .dot {
+  border-radius: 0;
+}
+
+.filename {
+  font-family: var(--m-font-ui);
+  font-size: 11px;
+  color: var(--m-fg-muted);
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+}
+
+/* Retro: larger terminal font for filename */
+:global([data-theme="retro"]) .filename {
+  font-size: 14px;
+}
+
+.pre {
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--m-fg);
+}
+
+/* Collapsible variant (used with <details>) */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.summary:hover {
+  border-bottom-color: var(--m-border);
+}
+
+.chevron {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--m-fg-subtle);
+  transition: transform 0.2s;
+}
+
+details[open] .chevron {
+  transform: rotate(90deg);
+}
+
+details[open] .summary {
+  border-bottom-color: var(--m-border);
+}

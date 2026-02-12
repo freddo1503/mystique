@@ -1,0 +1,96 @@
+.page {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.title {
+  font-family: var(--m-font-heading);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--m-fg);
+  margin-bottom: 8px;
+}
+
+/* Retro + Matrix: glow on page title */
+:global([data-theme="retro"]) .title,
+:global([data-theme="matrix"]) .title {
+  text-shadow: var(--m-text-glow);
+}
+
+.subtitle {
+  font-family: var(--m-font-ui);
+  font-size: 16px;
+  color: var(--m-fg-muted);
+  margin-bottom: 32px;
+}
+
+.dashboardFrame {
+  border: var(--m-border-width) solid var(--m-border);
+  border-radius: var(--m-radius);
+  padding: 1px;
+  margin-bottom: 32px;
+  box-shadow: var(--m-inset-glow);
+}
+
+/* Override web component theme via CSS custom properties (pierces Shadow DOM) */
+.dashboardFrame :global(mystique-dashboard) {
+  --mystique-bg: oklch(0.12 0 0);
+  --mystique-card-bg: oklch(0.15 0 0);
+  --mystique-text: oklch(0.95 0 0);
+  --mystique-border: oklch(0.25 0 0);
+  --mystique-chart-color: oklch(0.85 0 0);
+  --mystique-chart-text: oklch(0.55 0 0);
+  --mystique-chart-line: oklch(0.25 0 0);
+  --mystique-radius: 0px;
+  --mystique-shadow: none;
+  --mystique-border-width: 1px;
+  --mystique-font: var(--m-font-body);
+}
+
+/* Retro: phosphor green charts with amber accent */
+:global([data-theme="retro"]) .dashboardFrame :global(mystique-dashboard) {
+  --mystique-bg: oklch(0.11 0.015 145);
+  --mystique-card-bg: oklch(0.14 0.02 145);
+  --mystique-text: oklch(0.88 0.15 145);
+  --mystique-border: oklch(0.30 0.08 145);
+  --mystique-chart-color: oklch(0.85 0.18 85);
+  --mystique-chart-text: oklch(0.55 0.10 145);
+  --mystique-chart-line: oklch(0.22 0.06 145);
+  --mystique-radius: 0px;
+  --mystique-shadow: none;
+  --mystique-border-width: 2px;
+  --mystique-text-glow:
+    0 0 6px oklch(0.88 0.15 145 / 0.6),
+    0 0 16px oklch(0.88 0.15 145 / 0.25);
+  --mystique-font: var(--font-terminal);
+}
+
+/* Matrix: pure green phosphor charts */
+:global([data-theme="matrix"]) .dashboardFrame :global(mystique-dashboard) {
+  --mystique-bg: oklch(0.08 0.015 145);
+  --mystique-card-bg: oklch(0.11 0.02 145);
+  --mystique-text: oklch(0.85 0.20 145);
+  --mystique-border: oklch(0.20 0.06 145);
+  --mystique-chart-color: oklch(0.85 0.20 145);
+  --mystique-chart-text: oklch(0.50 0.14 145);
+  --mystique-chart-line: oklch(0.18 0.06 145);
+  --mystique-radius: 0px;
+  --mystique-shadow: none;
+  --mystique-border-width: 1px;
+  --mystique-text-glow:
+    0 0 4px oklch(0.85 0.20 145 / 0.9),
+    0 0 12px oklch(0.85 0.20 145 / 0.4);
+  --mystique-font: var(--font-terminal);
+}
+
+.configSection {
+  margin-top: 8px;
+}
+
+.configLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--m-fg-subtle);
+  margin-bottom: 12px;
+}
