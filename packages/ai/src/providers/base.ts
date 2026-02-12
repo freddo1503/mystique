@@ -39,5 +39,6 @@ export async function createModel(config: ProviderConfig): Promise<LanguageModel
 
 export async function createModelFromEnv(): Promise<LanguageModel> {
   const providerType = (process.env.MYSTIQUE_LLM_PROVIDER ?? 'anthropic') as ProviderType;
-  return createModel({ type: providerType });
+  const model = process.env.MYSTIQUE_LLM_MODEL;
+  return createModel({ type: providerType, model });
 }
