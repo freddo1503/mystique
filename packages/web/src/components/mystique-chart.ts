@@ -14,6 +14,12 @@ export class MystiqueChart extends LitElement {
   @property({ type: Array })
   data: unknown[] = [];
 
+  @property({ type: Boolean })
+  loading = false;
+
+  @property({ type: String, attribute: false })
+  fetchError: string | null = null;
+
   @state()
   private error: string | null = null;
 
@@ -35,10 +41,25 @@ export class MystiqueChart extends LitElement {
       const echarts = await import('echarts/core');
       const { LineChart } = await import('echarts/charts');
       const { BarChart } = await import('echarts/charts');
+      const { PieChart } = await import('echarts/charts');
+      const { ScatterChart } = await import('echarts/charts');
+      const { GaugeChart } = await import('echarts/charts');
       const { GridComponent, TitleComponent, TooltipComponent } = await import('echarts/components');
+      const { LegendComponent } = await import('echarts/components');
       const { CanvasRenderer } = await import('echarts/renderers');
 
-      echarts.use([LineChart, BarChart, GridComponent, TitleComponent, TooltipComponent, CanvasRenderer]);
+      echarts.use([
+        LineChart,
+        BarChart,
+        PieChart,
+        ScatterChart,
+        GaugeChart,
+        GridComponent,
+        TitleComponent,
+        TooltipComponent,
+        LegendComponent,
+        CanvasRenderer,
+      ]);
 
       const container = this.shadowRoot!.querySelector('.chart-container') as HTMLElement;
       if (!container) return;
@@ -75,7 +96,16 @@ export class MystiqueChart extends LitElement {
     const text = style.getPropertyValue('--mystique-chart-text').trim();
     const line = style.getPropertyValue('--mystique-chart-line').trim();
 
-    if (color) {
+    const isPie =
+      Array.isArray(option.series) &&
+      (option.series as Record<string, unknown>[])[0]?.type === 'pie';
+
+    if (isPie && color) {
+      option.color = [
+        '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de',
+        '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc',
+      ];
+    } else if (color) {
       option.color = [color];
     }
 
@@ -120,6 +150,12 @@ export class MystiqueChart extends LitElement {
   }
 
   override render() {
+    if (this.loading) {
+      return html`<div class="chart-wrapper"><div class="chart-loading"></div></div>`;
+    }
+    if (this.fetchError) {
+      return html`<div class="chart-wrapper"><div class="chart-fetch-error">Failed to load data: ${this.fetchError}</div></div>`;
+    }
     if (this.error) {
       return html`<div class="chart-wrapper"><div class="chart-error">${this.error}</div></div>`;
     }
