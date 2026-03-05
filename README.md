@@ -6,6 +6,10 @@
 
 Mystique turns natural language prompts into fully functional, interactive dashboards delivered as framework-agnostic web components. No drag-and-drop builders. No static templates. Just describe what you want to see.
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Mystique demo" width="720" />
+</p>
+
 ```
 "Show me monthly revenue as a line chart and top products as a bar chart"
 ```
