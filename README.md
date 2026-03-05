@@ -2,7 +2,7 @@
 
 > **Experimental** - This project is in early development. APIs, schemas, and features may change without notice.
 
-**AI-native dashboard generator.** Describe what you need, get embeddable dashboards.
+**The generative dashboard framework.** Describe what you need, get embeddable dashboards.
 
 Mystique turns natural language prompts into fully functional, interactive dashboards delivered as framework-agnostic web components. No drag-and-drop builders. No static templates. Just describe what you want to see.
 
@@ -16,12 +16,10 @@ Mystique generates a validated JSON config, fetches your data through pluggable 
 
 ## Why Mystique?
 
-Static dashboards are dead. They're brittle, expensive to maintain, and can't adapt to changing questions. Mystique takes a different approach:
-
 - **Config as the centerpiece** - A Zod-validated JSON schema defines every dashboard. LLMs generate it, the server stores it, web components consume it.
-- **AI-first, not AI-bolted-on** - Built from the ground up around structured LLM output, not a legacy tool with a chatbot slapped on.
+- **AI-first structured output** - Built around the Vercel AI SDK with multi-provider support (Claude, OpenAI, Ollama).
 - **Embeddable web components** - `<mystique-dashboard>` works in React, Vue, Svelte, plain HTML - anywhere custom elements work.
-- **Pluggable everything** - Data adapters, LLM providers, chart types. Bring your own data source, bring your own model.
+- **Pluggable data adapters** - REST APIs, static JSON, MCP, or write your own. Bring your own data source.
 - **Self-hosted** - Your data stays on your infrastructure. Single Docker container, SQLite by default.
 
 ## Quick Start
@@ -89,32 +87,6 @@ User prompt
     |
     v
 @mystique/web        renders interactive ECharts in web components
-```
-
-### Config Schema
-
-The dashboard config is the contract between all packages:
-
-```json
-{
-  "version": "1.0.0",
-  "metadata": { "title": "Sales Dashboard" },
-  "dataSources": [
-    { "id": "api", "type": "rest", "config": { "url": "https://..." } }
-  ],
-  "charts": [
-    {
-      "id": "revenue",
-      "type": "line",
-      "title": "Monthly Revenue",
-      "dataSourceId": "api",
-      "dataMapping": { "xField": "month", "yField": "revenue" }
-    }
-  ],
-  "layout": { "type": "grid", "columns": 12 },
-  "positions": [{ "chartId": "revenue", "col": 1, "row": 1, "width": 12, "height": 6 }],
-  "theme": "light"
-}
 ```
 
 ## Tech Stack
@@ -244,14 +216,6 @@ Contributions are welcome. Here's how to get started:
 4. **Follow the conventions** - check `.claude/` for project rules and patterns
 5. **Write tests** for new functionality
 6. **Submit a PR** with a clear description of what and why
-
-### Areas where help is needed
-
-- **New chart types** - Pie, Scatter, Gauge, Heatmap renderers in `@mystique/web`
-- **New data adapters** - GraphQL, PostgreSQL, MySQL, CSV, Google Sheets
-- **Prompt engineering** - Better system prompts for more accurate config generation
-- **Accessibility** - ARIA labels, keyboard navigation in web components
-- **Documentation** - Guides, tutorials, API reference
 
 ### Code conventions
 
